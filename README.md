@@ -34,9 +34,11 @@ patched game directly from a desktop shortcut.
 └── game-path           plain-text path to the CTR Unlimited game image
 ```
 
-The desktop shortcut runs `~/.local/bin/ctr-unlimited`, which starts DuckStation
-with `-dataroot "~/Games/CTR Unlimited/duckstation"` and boots the image listed
-in `game-path`.
+The single desktop shortcut runs `~/.local/bin/ctr-custom-tracks`, which shows
+the unified menu (CTR Unlimited plus installed custom track cups) and starts
+DuckStation with `-dataroot "~/Games/CTR Unlimited/duckstation"`. All games
+share this one isolated DuckStation instance; `~/.local/bin/ctr-unlimited`
+starts CTR Unlimited directly.
 
 ## Usage
 
