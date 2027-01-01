@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Launch the dedicated DuckStation instance for CTR Unlimited.
+set -euo pipefail
+
+INSTANCE_ROOT="${CTR_UNLIMITED_ROOT:-$HOME/Games/CTR Unlimited}"
+DATAROOT="${CTR_UNLIMITED_DATAROOT:-$INSTANCE_ROOT/duckstation}"
+GAME="${CTR_UNLIMITED_GAME:-}"
+if [[ -z "$GAME" ]]; then
+  if [[ -f "$INSTANCE_ROOT/game-path" ]]; then
+    IFS= read -r GAME < "$INSTANCE_ROOT/game-path"
+  else
+    echo "Game path file not found: $INSTANCE_ROOT/game-path" >&2
+    exit 1
+  fi
+fi
+
+DUCKSTATION="${DUCKSTATION_BIN:-}"
+if [[ -z "$DUCKSTATION" ]]; then
+  for candidate in "$HOME/.local/bin/duckstation" "$HOME/Applications/DuckStation.AppImage" "$(command -v duckstation 2>/dev/null || true)"; do
+    if [[ -n "$candidate" && -x "$candidate" ]]; then
+      DUCKSTATION="$candidate"
+      break
+    fi
+  done
+fi
+if [[ -z "$DUCKSTATION" ]]; then
+  echo "DuckStation executable not found. Set DUCKSTATION_BIN." >&2
+  exit 1
+fi
+
+exec "$DUCKSTATION" -dataroot "$DATAROOT" "$@" -- "$GAME"
