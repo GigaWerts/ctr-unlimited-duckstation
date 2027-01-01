@@ -19,6 +19,8 @@ REQUIRED = {
         "OverclockEnable": "true",
         "OverclockNumerator": "10",
         "OverclockDenominator": "1",
+        # Required by custom-track ROM hacks / CTR Unlimited.
+        "RecompilerICache": "true",
     },
     "[CDROM]": {
         # 0 means Maximum in DuckStation's speedup enums.

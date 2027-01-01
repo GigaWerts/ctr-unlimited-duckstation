@@ -15,6 +15,7 @@ patched game directly from a desktop shortcut.
 |---|---|
 | Console RAM | 8 MB (not forced) |
 | CPU clock speed | 1000% (fraction 10/1) |
+| Recompiler ICache | Enabled |
 | CD-ROM read speedup | Maximum |
 | CD-ROM seek speedup | Maximum |
 | Preload image to RAM | Enabled |
@@ -28,8 +29,9 @@ patched game directly from a desktop shortcut.
 ```text
 ~/Games/CTR Unlimited/
 ├── duckstation/        isolated DuckStation data root (settings, saves, memcards)
-├── game/               patched game image
-└── game-path           plain-text path to the game image loaded by the launcher
+├── game/               patched CTR Unlimited game image
+├── custom-tracks/      standalone custom track cups sharing the same instance
+└── game-path           plain-text path to the CTR Unlimited game image
 ```
 
 The desktop shortcut runs `~/.local/bin/ctr-unlimited`, which starts DuckStation
@@ -44,7 +46,26 @@ python3 apply-settings.py "$HOME/Games/CTR Unlimited/duckstation/settings.ini"
 
 # Launch the instance (extra DuckStation arguments are forwarded)
 ~/.local/bin/ctr-unlimited
+
+# Open the track/cup picker menu (CLI argument does a case-insensitive match)
+~/.local/bin/ctr-custom-tracks
+~/.local/bin/ctr-custom-tracks "SNES Special Cup"
 ```
+
+### Custom track cups
+
+Standalone custom track patches target the original game and replace slots in
+the ROM, so they cannot be merged into the CTR Unlimited patch. They are
+installed as separate game images under `custom-tracks/` and run with the same
+isolated DuckStation profile, which already has the required 8 MB RAM,
+overclocking, ICache and CD-ROM speedup settings. Each game image gets its own
+memory card automatically.
+
+`ctr-custom-tracks` lists CTR Unlimited and every installed cup and launches
+the chosen image. Pass `--track-dir <folder>` or set `CTR_UNLIMITED_TRACKS_DIR`
+to use another folder.
+
+Not included in this repository: track patches, patched images, saves.
 
 Environment overrides: `CTR_UNLIMITED_ROOT`, `CTR_UNLIMITED_DATAROOT`,
 `CTR_UNLIMITED_GAME` and `DUCKSTATION_BIN`.
@@ -64,6 +85,9 @@ console firmware, plus DuckStation and the `xdelta3` patching tool.
 - DuckStation emulator by Stenzek (<https://github.com/stenzek/duckstation>).
 - xdelta3 delta compressor by Joshua P. MacDonald
   (<https://github.com/jmacd/xdelta>).
+- Custom track community and catalog: CTR Custom Tracks
+  (<https://ctrcustomtracks.com/>); each installed track/cup credits its
+  respective author on its download page.
 - Marcas, personagens e demais propriedades intelectuais citadas pertencem aos
   respectivos titulares; este projeto não possui vínculo nem endosso deles.
 

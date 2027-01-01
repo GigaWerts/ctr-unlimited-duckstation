@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Menu launcher for the CTR Unlimited instance and installed custom track cups.
+set -euo pipefail
+
+INSTANCE_ROOT="${CTR_UNLIMITED_ROOT:-$HOME/Games/CTR Unlimited}"
+DATAROOT="${CTR_UNLIMITED_DATAROOT:-$INSTANCE_ROOT/duckstation}"
+TRACKS_DIR="${CTR_UNLIMITED_TRACKS_DIR:-$INSTANCE_ROOT/custom-tracks}"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --track-dir)
+      TRACKS_DIR="$2"
+      shift 2
+      ;;
+    --track-dir=*)
+      TRACKS_DIR="${1#*=}"
+      shift
+      ;;
+    *) break ;;
+  esac
+done
+
+DUCKSTATION="${DUCKSTATION_BIN:-}"
+if [[ -z "$DUCKSTATION" ]]; then
+  for candidate in "$HOME/.local/bin/duckstation" "$HOME/Applications/DuckStation.AppImage" "$(command -v duckstation 2>/dev/null || true)"; do
+    if [[ -n "$candidate" && -x "$candidate" ]]; then
+      DUCKSTATION="$candidate"
+      break
+    fi
+  done
+fi
+if [[ -z "$DUCKSTATION" ]]; then
+  echo "DuckStation executable not found. Set DUCKSTATION_BIN." >&2
+  exit 1
+fi
+
+labels=()
+cues=()
+
+add_game() {
+  local cue="$1" label
+  [[ -f "$cue" ]] || return 0
+  label="$(basename "$cue" .cue)"
+  label="${label#CTR - }"
+  label="${label% (USA)}"
+  labels+=("$label")
+  cues+=("$cue")
+}
+
+if [[ -f "$INSTANCE_ROOT/game-path" ]]; then
+  IFS= read -r base_game < "$INSTANCE_ROOT/game-path"
+  add_game "$base_game"
+fi
+if [[ -d "$TRACKS_DIR" ]]; then
+  while IFS= read -r -d '' cue; do
+    add_game "$cue"
+  done < <(find "$TRACKS_DIR" -maxdepth 1 -type f -name '*.cue' -print0 | sort -z)
+fi
+
+if [[ ${#cues[@]} -eq 0 ]]; then
+  echo "No CTR games found under $INSTANCE_ROOT" >&2
+  exit 1
+fi
+
+selected=""
+if [[ $# -gt 0 && "$1" != -* ]]; then
+  query="${1,,}"
+  shift
+  for i in "${!labels[@]}"; do
+    if [[ "${labels[$i],,}" == *"$query"* ]]; then
+      selected="$i"
+      break
+    fi
+  done
+  if [[ -z "$selected" ]]; then
+    echo "No installed track matches: $query" >&2
+    exit 1
+  fi
+else
+  choice="$(zenity --list --title="CTR Custom Tracks" \
+    --text="Escolha o jogo / copa de pistas customizadas:" \
+    --column="Jogo / Copa" --width=460 --height=380 "${labels[@]}" 2>/dev/null)" || exit 0
+  for i in "${!labels[@]}"; do
+    if [[ "${labels[$i]}" == "$choice" ]]; then
+      selected="$i"
+      break
+    fi
+  done
+  [[ -n "$selected" ]] || exit 0
+fi
+
+exec "$DUCKSTATION" -dataroot "$DATAROOT" "$@" -- "${cues[$selected]}"
