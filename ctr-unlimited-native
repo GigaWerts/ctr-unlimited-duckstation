@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Launch the native PC build of Crash Team Racing Unlimited (CTR Expanded fork).
+# Launch the native PC build of Crash Team Racing Unlimited (single-file executable).
 set -euo pipefail
+SINGLE="${CTR_UNLIMITED_NATIVE_BIN:-$HOME/Apps/CTR Unlimited Nativo}"
+if [[ -x "$SINGLE" ]]; then
+  exec "$SINGLE" "$@"
+fi
 ROOT="${CTR_UNLIMITED_NATIVE_ROOT:-$HOME/Games/CTR Unlimited Expanded}"
 cd "$ROOT"
 exec ./crash_team_racing_expanded "$@"

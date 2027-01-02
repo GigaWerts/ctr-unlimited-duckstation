@@ -87,8 +87,8 @@ CTR Expanded with improved AI, League mode, Twin Turbo, new race items,
 spectator mode and optional racer/track packs. It requires a 32-bit Linux build
 toolchain and your own NTSC-U disc image.
 
-The helper script `ctr-unlimited-native` launches an installation placed at
-`~/Games/CTR Unlimited Expanded` (override with `CTR_UNLIMITED_NATIVE_ROOT`).
+The single-file build is installed at `~/Apps/CTR Unlimited Nativo`; the helper
+script `ctr-unlimited-native` launches it and forwards arguments.
 
 ## Créditos
 
