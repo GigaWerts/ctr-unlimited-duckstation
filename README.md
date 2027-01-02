@@ -78,6 +78,18 @@ Game data, mod patches, system firmware and save files are not included.
 Users must supply their own legally obtained original disc image, mod patch and
 console firmware, plus DuckStation and the `xdelta3` patching tool.
 
+
+## Native PC build (CTR Unlimited on CTR Expanded)
+
+A native PC build is available separately from the DuckStation setup:
+[bigboi49/ctr-unlimited](https://github.com/bigboi49/ctr-unlimited), a fork of
+CTR Expanded with improved AI, League mode, Twin Turbo, new race items,
+spectator mode and optional racer/track packs. It requires a 32-bit Linux build
+toolchain and your own NTSC-U disc image.
+
+The helper script `ctr-unlimited-native` launches an installation placed at
+`~/Games/CTR Unlimited Expanded` (override with `CTR_UNLIMITED_NATIVE_ROOT`).
+
 ## Créditos
 
 - CTR Unlimited mod by Anfrost / Custom Team Racing

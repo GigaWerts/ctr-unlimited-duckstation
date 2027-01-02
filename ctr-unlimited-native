@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launch the native PC build of Crash Team Racing Unlimited (CTR Expanded fork).
+set -euo pipefail
+ROOT="${CTR_UNLIMITED_NATIVE_ROOT:-$HOME/Games/CTR Unlimited Expanded}"
+cd "$ROOT"
+exec ./crash_team_racing_expanded "$@"
